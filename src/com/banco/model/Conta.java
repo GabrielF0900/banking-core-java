@@ -2,8 +2,9 @@ package com.banco.model;
 
 public class Conta {
     public String titular;
-    public int numero;
-    public double saldo;
+    private int numero;
+    private double saldo;
+    private Usuario usuario;
 
     public Conta(String titular, int numero, double saldo) {
         this.numero = numero;
@@ -11,12 +12,15 @@ public class Conta {
         this.titular = titular;
     }
 
-    public void exibirDados() {
-        System.out.println("==== Os dados da conta do usuário são: ====");
-        System.out.println("Numero" + numero);
-        System.out.println("Saldo" + saldo);
-        System.out.println("Titular" + titular);
-    }
+    // Getters
+    public String getTitular() { return titular; }
+    public int getNumero() { return numero; }
+    public double getSaldo() { return saldo; }
+    public Usuario getUsuario() { return usuario; }
 
-    public Usuario usuario;
+    // Setters
+    public void setUsuario(Usuario usuario) { this.usuario = usuario; }
+    public void setSaldo(double saldo) { this.saldo = saldo; }
+
+
 }

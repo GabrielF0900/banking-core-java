@@ -28,9 +28,13 @@ public class Main {
         System.out.print("Defina sua senha: ");
         String minhaSenha = sc.nextLine();
 
+        // Criando os objetos
         Conta novaConta = new Conta(titular, numero, saldo);
         Usuario novoUsuario = new Usuario(meuLogin, minhaSenha, novaConta);
-        novaConta.usuario = novoUsuario;
+
+        // VINCULANDO: Usando o Setter corretamente (Ajuste do erro anterior)
+        novaConta.setUsuario(novoUsuario);
+
         repository.salvar(novaConta);
 
         // --- FASE DE LOGIN ---
@@ -54,17 +58,29 @@ public class Main {
                 opcao = sc.nextInt();
 
                 switch (opcao) {
-                    case 1 -> System.out.println("Saldo atual: R$ " + logado.conta.saldo);
+                    case 1 -> {
+                        // Navegação segura via Getters
+                        double saldoAtual = logado.getConta().getSaldo();
+                        System.out.println("Saldo atual: R$ " + saldoAtual);
+                    }
                     case 2 -> {
                         System.out.print("Valor do saque: ");
                         double valor = sc.nextDouble();
-                        // Aqui chamaremos o ContaService em breve
-                        System.out.println("Processando saque de R$ " + valor);
+
+                        // Lógica de Saque (Pode ser movida para um Service depois)
+                        if (valor > 0 && valor <= logado.getConta().getSaldo()) {
+                            double novoSaldo = logado.getConta().getSaldo() - valor;
+                            logado.getConta().setSaldo(novoSaldo); // Usando Setter para atualizar
+                            System.out.println("Saque de R$ " + valor + " realizado com sucesso!");
+                        } else {
+                            System.out.println("Erro: Saldo insuficiente ou valor inválido.");
+                        }
                     }
                     case 3 -> System.out.println("Saindo... Obrigado por usar nosso banco!");
                     default -> System.out.println("Opção inválida!");
                 }
             }
         }
+        sc.close();
     }
 }

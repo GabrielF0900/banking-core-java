@@ -1,8 +1,9 @@
 package com.banco.model;
 
 public class Usuario {
-    public String login;
-    public String senha;
+    private String login;
+    private String senha;
+    private Conta conta;
 
     public Usuario(String login, String senha, Conta novaConta) {
         this.login = login;
@@ -10,5 +11,10 @@ public class Usuario {
         this.conta = novaConta;
     }
 
-    public Conta conta;
+    //Adicionando Getters para acessar os dados protegidos.
+    public String getLogin() {return login;}
+    public String getSenha() {return senha;}
+    public Conta getConta() {return conta;}
+
+    public void setConta(Conta conta) { this.conta = conta; }
 }

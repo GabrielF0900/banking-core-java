@@ -22,7 +22,7 @@ public class BancoRepository {
     // Método para buscar uma conta específica pelo número
     public Conta buscarPorNumero(int numero) {
         for (Conta c : contas) {
-            if (c.numero == numero) {
+            if (c.getNumero() == numero) {
                 return c;
             }
         }

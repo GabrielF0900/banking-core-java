@@ -17,14 +17,18 @@ public class AuthService {
         // Percorremos a lista de contas no repositório (Controle de Fluxo)
         for (Conta conta : repository.listarTodas()) {
 
-            // Verificamos se os dados digitados batem com os dados salvos
-            if (conta.usuario.login.equals(loginDigitado) && conta.usuario.senha.equals(senhaDigitada)) {
-                System.out.println("Login realizado com sucesso para: " + conta.titular);
-                return conta.usuario;
-            }
-        }
+            Usuario user = conta.getUsuario();
 
-        System.out.println("Erro: Usuário ou senha incorretos.");
-        return null; // Retorna nulo se não encontrar ninguém
-    }
-}
+            // Verificamos se os dados digitados batem com os dados salvos
+            if (user != null) {
+                if (user.getLogin().equals(loginDigitado) && user.getSenha().equals(senhaDigitada)) {
+                    System.out.println("Login realizado com sucesso para: " + conta.getTitular());
+                    return user;
+                }
+            }
+
+            System.out.println("Erro: Usuário ou senha incorretos.");
+            return null; // Retorna nulo se não encontrar ninguém
+        }
+        return null;
+    }}
